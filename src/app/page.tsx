@@ -27,8 +27,8 @@ export default function Home() {
       const scrollPosition = window.scrollY + window.innerHeight / 5;
       const sections = [
         { name: "home", ref: homeRef },
+                { name: "network", ref: networkRef },
         { name: "expertise", ref: expertiseRef },
-        { name: "network", ref: networkRef },
         {name: "prolearn", ref: prolearnRef},
         {name: "news", ref: newsRef},
         { name: "clients", ref: clientsRef },
@@ -64,20 +64,22 @@ export default function Home() {
       <Header activeSection={activeSection} />
       <ParallaxProvider>
         <div className="font-[family-name:var(--font-poppins)]">
-          <div className="sticky top-0 z-20 min-h-screen" ref={homeRef}>
+          
+          {/* <div className="h-[20vh]" /> */}
+          <div className="relative  w-full  bg-[#F6F6F9]">
+            <div  ref={homeRef}>
             <Spotlight />
           </div>
-          <div className="h-[20vh]" />
-          <div className="relative z-30 w-full">
+             <div ref={clientsRef}>
+              <Network />
+            </div>
             <div ref={expertiseRef}>
               <ExpertiseScroll />
             </div>
             <div ref ={prolearnRef}>
               <Prolearn />
             </div>
-            <div ref={networkRef}>
-              <Network />
-            </div>
+
             <div ref={clientsRef}>
               <Clients />
             </div>

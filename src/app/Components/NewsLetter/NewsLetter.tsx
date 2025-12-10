@@ -21,7 +21,7 @@ const Newsletter = () => {
   });
  
   useEffect(() => {
-    const handleResize = () => {
+  const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
     handleResize();

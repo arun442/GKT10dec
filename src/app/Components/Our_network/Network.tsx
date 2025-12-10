@@ -121,40 +121,65 @@
 
 
 "use client";
+import axios from "axios";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+
 
 interface Logo {
   image: string;
-  alt: string;
 }
 
+// const logos: Logo[] = [
+//   { image: "/Partners/Google.png" },
+//   { image: "/Partners/Ibm.png" },
+//   { image: "/Partners/MS.png" },
+//   { image: "/Partners/Mulesoft.png" },
+//   { image: "/Partners/Red_Hat.png" },
+//   { image: "/Partners/Tableau.png" },
+//   { image: "/Partners/TD.png" },
+//   { image: "/Partners/Block_chain.png" },
+// ];
 const logos: Logo[] = [
-  { image: "/Partners/Ibm.png", alt: "IBM" },
-  { image: "/Partners/Google.png", alt: "Google" },
-  { image: "/Partners/Mulesoft.png", alt: "MuleSoft" },
-  { image: "/Partners/MS.png", alt: "Microsoft" },
-  { image: "/Partners/Red_Hat.png", alt: "Red Hat" },
-  { image: "/Partners/Tableau.png", alt: "Tableau" },
-  { image: "/Partners/Block_chain.png", alt: "Blockchain" },
-  { image: "/Partners/TD.png", alt: "TD Synnex" },
+    { image: "/Partners/Ibm-Logo.png" },
+  { image: "/Partners/Google-Logo.png" },
+    { image: "/Partners/Mulesoft-Logo.png" },
+  { image: "/Partners/Microsoft-Logo.png" },
+  { image: "/Partners/Redhat-Logo.png" },
 ];
 
 const Network = () => {
-  return (
-    <div className="bg-[#F6F6F9] w-full py-10 flex flex-col justify-center items-center text-[#003663] px-4">
-      <p className="text-2xl font-bold mb-10">Our Partners</p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl w-full">
-        {logos.map((logo, index) => (
+  const [images,setimages]=useState(logos)
+//     useEffect(()=>{
+   
+// fetch();
+//   },[])
+//  const fetch=async ()=>{
+  
+// const res=await axios.get('http://localhost:5001/api/partner')
+// if (res.status==200) {
+//   console.log(await res.data);
+// setimages(res.data[0].logo)
+// }else{
+//   setimages([])
+// }
+//  }
+  return (
+    <div className="bg-[#F6F6F9] w-full py-10 flex flex-col justify-center items-center text-[#003663] px-4 z-10 relative ">
+      {/* <p className="text-2xl font-bold mb-10">Our Partners</p> */}
+                  {images.length>1?
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl w-full">
+        {images.map((logo, index) => (
           <div
             key={index}
-            className="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-18"
+            className=" rounded-xl  p-4 flex items-center justify-center h-18"
           >
             <div className="relative w-32 h-10">
               <Image
                 src={logo.image}
-                alt={logo.alt}
+                alt={logo.image+""+index}
                 fill
                 className="object-contain"
               />
@@ -162,6 +187,9 @@ const Network = () => {
           </div>
         ))}
       </div>
+        :<div className="w-full">
+            <h1 className="text-red-400 text-2xl flex justify-center w-full">Unable to load Images!</h1>
+            </div>}
     </div>
   );
 };

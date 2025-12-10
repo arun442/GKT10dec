@@ -146,63 +146,77 @@
 
 "use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from 'axios'
 
 interface Logo {
+
   image: string;
 }
 
+
 const logos: Logo[] = [
-  { image: "/Clients/ac.png" },
-  { image: "/Clients/ad.png" },
-  { image: "/Clients/bc.png" },
-  { image: "/Clients/bcg.png" },
-  { image: "/Clients/cg.png" },
-  { image: "/Clients/cl.png" },
-  { image: "/Clients/danske.png" },
-  { image: "/Clients/dxc.png" },
-  { image: "/Clients/ford.png" },
-  { image: "/Clients/gbm.png" },
-  { image: "/Clients/gc.png" },
-  { image: "/Clients/harman.png" },
-  { image: "/Clients/hcl.png" },
-  { image: "/Clients/ibm.png" },
-  { image: "/Clients/info.png" },
-  { image: "/Clients/mc.png" },
-  { image: "/Clients/rocket.png" },
-  { image: "/Clients/stryker.png" },
-  { image: "/Clients/tata.png" },
-  { image: "/Clients/tcs.png" },
-  { image: "/Clients/tm.png" },
-  { image: "/Clients/valeo.png" },
-  { image: "/Clients/verizon.png" },
-  { image: "/Clients/wipro.png" },
+  { image: "/Clients/v2/Tcs.png" },
+ { image: "/Clients/v2/Cognizant.png" },
+  { image: "/Clients/v2/Harman.png" },
+  { image: "/Clients/v2/Valeo.png" },
+  { image: "/Clients/v2/Gbm.png" },
+  { image: "/Clients/v2/Danske.png" },
+  { image: "/Clients/v2/Infosys.png" },
+  { image: "/Clients/v2/Harman.png" },
+    { image: "/Clients/v2/Ibm.png" },
+
+
 ];
 
 const Clients: React.FC = () => {
-  const repeatedLogos = [...logos, ...logos];
+  // const repeatedLogos = [...logos, ...logos];
+  const [images,setimages]=useState(logos);
 
+//   useEffect(()=>{
+   
+// fetch();
+//   },[])
+//  const fetch=async ()=>{
+  
+// const res=await axios.get('http://localhost:5001/api/client')
+// if (res.status==200) {
+//   console.log(await res.data);
+// setimages(res.data[0].logo)
+// }else{
+//   setimages([])
+// }
+
+
+//     }
   return (
-    <div className="bg-[#F6F6F9] w-full py-1 overflow-hidden">
-      <p className="text-2xl font-bold text-center text-[#003663] mb-10">Our Clients</p>
-
-      <div className="w-full relative overflow-hidden mb-10">
+    <div className="bg-[#F6F6F9] w-full py-1 overflow-hidden relative px-40">
+   <div className="mb-6">
+        <span className="inline-block px-4 py-2 text-orange-500 shadow-md bg-white rounded-full text-sm font-light">
+          Our Clients
+        </span>
+      </div>      <div className="w-full relative overflow-hidden mb-10">
+                  {images.length>1?
         <div className="flex gap-8 animate-slide whitespace-nowrap py-4">
-          {repeatedLogos.map((logo, index) => (
+          {images.map((logo, index) => (
             <div
               key={index}
               className="flex-shrink-0 bg-white rounded-xl shadow-md w-40 h-20 flex items-center justify-center"
             >
               <Image
                 src={logo.image}
-                alt={`client-${index}`}
+                alt={`${logo.image+""+index}`}
                 width={100}
                 height={40}
                 className="object-contain"
               />
             </div>
           ))}
+          
         </div>
+        :<div className="w-full">
+            <h1 className="text-red-400 text-2xl flex justify-center w-full">Unable to load Images!</h1>
+            </div>}
       </div>
 
       <style jsx>{`

@@ -3,7 +3,43 @@ import { Geist, Geist_Mono,Poppins } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
 import SmoothScroll from "./Components/SmoothScroll";
+import localFont from "next/font/local";
 
+const productSans = localFont({
+  src: [
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans_Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans_Light.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans_Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans_Thin.ttf",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/fonnts.com-Product_Sans_Black.ttf",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-product-sans",
+});
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -34,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable}  ${productSans.variable} antialiased`}
       >
 
         {children}

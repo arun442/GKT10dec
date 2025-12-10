@@ -211,7 +211,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
   const getHeaderBackground = () => {
     switch(activeSection) {
       case 'home':
-        return 'bg-black';
+        return 'bg-transparent';
       case 'consulting':
         return 'bg-[#FFFFFF] text-black';
       default:
@@ -222,7 +222,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
   const getHeaderTextColor = () => {
   switch(activeSection) {
     case 'home':
-      return 'text-white';
+      return 'text-[#838383]';
     default:
       return 'text-black';
   }
@@ -303,61 +303,47 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
 
   return (
     <>
-      <header className={`${getHeaderBackground()} ${getHeaderTextColor()} shadow-md fixed z-50 w-full font-[family-name:var(--font-poppins)] transition-colors duration-500`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-24">
-          <div className="flex justify-between items-center h-20">
-            <div className="flex items-center">
-              <div className="w-40 flex h-full items-center justify-center cursor-pointer" onClick={() => router.push('/')}>
+      <header className={` ${getHeaderTextColor()} bg-transparent  fixed z-50 w-full font-[family-name:var(--font-poppins)] transition-colors duration-500`}>
+        <div className="max-w-7xl mx-auto  px-4 sm:px-6 lg:px-20">
+          <div className="flex md:justify-center justify-between md:gap-2 item-center md:items-end  h-16 p-1">
+            <div className="flex items-end gap-8">
+              <div className=" flex h-full items-center justify-center cursor-pointer" onClick={() => router.push('/')}>
                 <Image
-                  src={`${activeSection !== 'home' ? '/gkt.png':'/gkt_light.png'}`}
+                  src={'/gkt.png'}
                   alt="My Logo"
-                  width={300}
-                  height={70}
+                  width={100}
+                  height={10}
                 />
               </div>
-            </div>
+              <div className='flex '>
+  <nav className={`hidden md:flex bg-[#F6F6F6] rounded-2xl gap-5  justify-start  ${isSearchOpen ? 'md:hidden lg:flex' : ''}`}>
+              <a href="#" className=" relative px-3 py-2 text-sm font-normal hover:text-white group hover:bg-[#EB900C] cursor-pointer rounded-3xl ">
+                Our Story
+                    <span className="absolute left-2  top-10 w-[90%] h-[1px] bg-black hidden  group-hover:block"></span>
 
-            <nav className={`hidden md:flex w-full justify-end space-x-8 ${isSearchOpen ? 'md:hidden lg:flex' : ''}`}>
-              <a href="#" className="px-3 py-2 text-sm font-normal hover:text-gray-300">
-                Our story
               </a>
-              
-              {/* Programs Dropdown */}
-              <div 
-                className="relative"
-                ref={dropdownRef}
-                onMouseEnter={() => setIsProgramsDropdownOpen(true)}
-                onMouseLeave={() => setIsProgramsDropdownOpen(false)}
-              >
-                <button className=" px-3 cursor-pointer py-2 text-sm font-normal hover:text-gray-300 flex items-center space-x-1">
-                  <span>Our programs</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isProgramsDropdownOpen ? 'rotate-180' : ''}`} />
-                </button>
-                
-                {/* Dropdown Menu */}
-                {isProgramsDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
-                    <button
-                      onClick={() => handleProgramsClick('Webinars')}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150"
-                    >
-                      Webinars
-                    </button>
-                    <button
-                      onClick={() => handleProgramsClick('Schedules')}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150"
-                    >
-                      Schedules
-                    </button>
-                  </div>
-                )}
-              </div>
 
-              <a href="#" className=" px-3 py-2 text-sm font-normal hover:text-gray-300">
+              
+               <a href="#" className=" relative group px-3 py-2 text-sm font-normal hover:text-white hover:bg-[#EB900C] cursor-pointer rounded-3xl">
+                Our Offerings
+                                    <span className="absolute left-2  top-10 w-[90%] h-[1px] bg-black hidden  group-hover:block"></span>
+
+              </a>
+             <a href="#" className=" relative group px-3 py-2 text-sm font-normal hover:text-white hover:bg-[#EB900C] cursor-pointer rounded-3xl">
+                Our Programs
+                                                    <span className="absolute left-2  top-10 w-[90%] h-[1px] bg-black hidden  group-hover:block"></span>
+
+              </a>
+
+              <a href="#" className="relative group px-3 py-2 text-sm font-normal hover:text-white hover:bg-[#EB900C] cursor-pointer rounded-3xl">
                 Career
+                                                    <span className="absolute left-2  top-10 w-[90%] h-[1px] bg-black hidden  group-hover:block"></span>
+
               </a>
             </nav>
-            <div className='flex gap-5'>
+</div>
+            </div>
+              <div className='flex gap-5 justify-between'>
  <div className="flex items-center">
                 {isSearchOpen ? (
                   <form onSubmit={handleSearchSubmit} className="flex items-center">
@@ -368,7 +354,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                         value={searchValue}
                         onChange={handleInputChange}
                         placeholder="Search..."
-                        className="w-32 md:w-64 pl-4 pr-10 py-2 border border-gray-300 rounded-lg focus:outline-none"
+                        className="w-32 md:w-56 pl-4 pr-10 py-2 border border-gray-300 rounded-lg focus:outline-none"
                       />
                       <button
                         type="button"
@@ -385,7 +371,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                 ) : (
                   <button
                     onClick={handleSearchToggle}
-                    className="text-gray-900 bg-[#E5E5E5] hover:text-gray-900 transition-colors duration-200 rounded-3xl px-2 py-1"
+                    className="text-[#838383] bg-white border-1 border-[#C4C4C4] hover:text-gray-900 cursor-pointer transition-colors duration-200 rounded-full p-1"
                   >
                     <Search className="h-5 w-5" />
                   </button>
@@ -397,17 +383,9 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
             >
               <Menu className="h-6 w-6" />
             </button>
-            </div>
-
-
-            <div className="hidden md:flex items-center space-x-4 ml-5">
+             <div className="hidden md:flex items-center space-x-4 ml-10">
              
-
-              <button className={`${getButtonColor()} px-4 py-1 rounded-lg text-sm font-medium hover:scale-105 cursor-pointer transition-colors duration-200`}>
-                Login
-              </button>
-
-              <div className={` cursor-pointer ${getHeaderTextColor}`}>
+ <div className={` cursor-pointer border-1 border-[#C4C4C4] rounded-full p-1  ${getHeaderTextColor}`}>
                 <select defaultValue={'IND'} className=" cursor-pointer">
                   <option value="IND" className='cursor-pointer text-black'>IND</option>
                   <option value="SGP" className='cursor-pointer  text-black'>SGP</option>
@@ -415,7 +393,14 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                   <option value="USA" className='cursor-pointer  text-black'>USA</option>
                 </select>
               </div>
+              <button className={`px-6 bg-[#F6F6F6] py-2 text-black rounded-2xl hover:text-white hover:bg-[#EB900C]  text-sm font-medium hover:scale-105 cursor-pointer transition-colors duration-200`}>
+                Login
+              </button>
+
+             
             </div>
+            </div>
+           
           </div>
         </div>
       </header>
